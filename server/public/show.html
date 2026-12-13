@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Translator — Show</title>
+<style>
+@font-face{font-family:Slabo;src:url("/screen/fonts/Slabo13px.ttf")}
+@font-face{font-family:Zhuque;src:url("/screen/fonts/ZhuqueFangsong-Regular.ttf")}
+@font-face{font-family:Maru;src:url("/screen/fonts/MaruBuri-Regular.ttf")}
+*{box-sizing:border-box}
+body{margin:0;display:flex;width:100vw;height:100dvh;overflow:hidden;background:#faf9f6;color:#34332f;font:14px Slabo,Georgia,serif}
+#stage-wrap{position:relative;flex:1;min-width:0}
+#stage{display:block;width:100%;height:100%}
+#status{position:absolute;left:24px;top:16px;color:#56534a;background:#fffefbda;padding:3px 10px;pointer-events:none}
+.parade-names{position:absolute;bottom:22px;left:24px;right:24px;color:#615a52;display:flex;gap:8px 15px;flex-wrap:wrap;font:22px Zhuque,serif;pointer-events:none}
+.parade-names .ko{margin-left:6px;font:13px Maru,serif}
+#log{width:330px;flex:none;border-left:1px solid #dcd9d0;background:#fffefb;display:flex;flex-direction:column}
+#log h2{margin:0;padding:12px 16px 8px;font:20px Slabo,Georgia,serif;border-bottom:1px solid #eee9df}
+#entries{margin:0;padding:6px 0;list-style:none;overflow-y:auto;flex:1}
+#entries li{padding:9px 16px;border-bottom:1px solid #f0ece3}
+.entry-top{display:flex;align-items:center;gap:10px}
+.swatch{width:30px;height:30px;border:1px solid #cbc7bd;border-radius:3px;flex:none}
+.werner{font:17px Slabo,Georgia,serif;color:#292525}
+.time{margin-left:auto;font:12px Slabo,serif;color:#8a8478}
+.entry-names{margin-top:3px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.ko{font:16px Maru,serif;color:#241f20}
+.zh{font:16px Zhuque,serif;color:#241f20}
+.pinyin{font:italic 12px Slabo,serif;color:#8a8478}
+.hex{font:12px ui-monospace,monospace;color:#56534a;margin-top:2px}
+.empty{padding:16px;color:#8a8478}
+</style>
+</head>
+<body>
+<main id="stage-wrap">
+  <canvas id="stage" role="img" aria-label="colour scene"></canvas>
+  <output id="status" role="status"></output>
+  <div class="parade-names" id="names" aria-label="场景模型"></div>
+</main>
+<aside id="log">
+  <h2>Captured colours</h2>
+  <ol id="entries"></ol>
+</aside>
+<script src="/screen/mapping-models/runtime.js"></script>
+<script src="/screen/mapping-models/catalogue.js"></script>
+<script src="/show.js"></script>
+</body>
+</html>

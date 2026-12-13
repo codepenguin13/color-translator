@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Translator — Test</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #111; color: #eee;
+         text-align: center; margin: 0; padding: 24px; }
+  h1 { font-size: 22px; font-weight: 600; }
+  button { width: 100%; max-width: 340px; aspect-ratio: 1; font-size: 26px; letter-spacing: 2px;
+           border-radius: 24px; border: 3px solid #555; background: #234; color: #fff;
+           touch-action: manipulation; }
+  button:active { background: #357; }
+  .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+  .row button { width: auto; max-width: none; aspect-ratio: auto; font-size: 15px;
+                padding: 12px 18px; letter-spacing: 1px; border-radius: 12px; }
+  .out { margin-top: 20px; font-size: 19px; line-height: 1.55; }
+  .sw { width: 96px; height: 96px; border-radius: 12px; margin: 10px auto; border: 2px solid #666; }
+  .hex { font-family: monospace; }
+  .err { color: #f88; font-size: 15px; }
+</style>
+</head>
+<body>
+<h1>Color Translator — test shutter</h1>
+<button id="go">CAPTURE</button>
+<div class="row">
+  <button class="pick" data-hex="#E74C3C" style="background:#E74C3C22">SEND RED</button>
+  <button class="pick" data-hex="#27AE60" style="background:#27AE6022">SEND GREEN</button>
+  <button class="pick" data-hex="#2980B9" style="background:#2980B922">SEND BLUE</button>
+</div>
+<div class="out" id="out">Tap to send a random colour — picks include a synthetic photo like the device sends.</div>
+<script src="test.js"></script>
+</body>
+</html>

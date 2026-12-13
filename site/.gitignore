@@ -1,0 +1,6 @@
+_design-refs/
+_source-notes/
+_raw-media/
+
+# Local Netlify folder
+.netlify

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Translator</title>
+<meta name="description" content="Color Translator: a device that gives color names back to a community — translating captured colors into Werner's Nomenclature of Colours, Chinese and Korean color names, and hex codes.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<aside class="edge" aria-label="Site edge">
+  <a class="edge-word" href="#top">Color Translator</a>
+  <button class="edge-index" id="indexToggle" aria-expanded="false" aria-controls="indexView">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><line x1="10.6" y1="10.6" x2="15" y2="15"/></svg>
+    <span class="idx-label">Index</span>
+  </button>
+</aside>
+
+<nav class="remote" id="remoteNav" aria-label="Sections">
+  <a href="#project" data-target="project" class="active">Overview</a>
+  <a href="#system" data-target="system">How it works</a>
+  <a href="#device" data-target="device">Device</a>
+  <a href="#process" data-target="process">Process</a>
+  <a href="#interface" data-target="interface">Interface</a>
+  <a href="#reflection" data-target="reflection">Reflection</a>
+  <a href="#references" data-target="references">References</a>
+</nav>
+<button class="remote-fab" id="remoteFab" aria-label="Toggle section navigator" aria-expanded="false" aria-controls="remoteNav">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+</button>
+
+<!-- INDEX VIEW -->
+<div class="index-view" id="indexView" data-mode="grid" role="dialog" aria-label="Index of sections" aria-hidden="true">
+  <div class="index-inner">
+    <div class="index-head">
+      <h2>Index</h2>
+      <div class="view-toggle" role="group" aria-label="View mode">
+        <button id="gridMode" aria-pressed="true">Grid</button>
+        <button id="listMode" aria-pressed="false">List</button>
+      </div>
+    </div>
+
+    <div class="index-grid" id="indexGrid"></div>
+
+    <div class="index-list" id="indexList"></div>
+  </div>
+</div>
+
+<main class="page" id="top">
+
+<!-- HERO — full bleed device photo -->
+<header class="hero-full" aria-label="Opening — the Color Translator device">
+  <picture class="hero-poster">
+    <source media="(max-aspect-ratio: 1/1)" srcset="device/main-short.jpg">
+    <img src="device/main-long.jpg" alt="The Color Translator device" fetchpriority="high">
+  </picture>
+  <div class="hero-scrim"></div>
+  <div class="hero-overlay">
+    <h1>Color<br>Translator</h1>
+    <p>A handheld device that names the colors it sees — Werner&rsquo;s, Chinese, Korean, and hex.</p>
+  </div>
+</header>
+
+<!-- FACTS -->
+<div class="section" style="padding-top: 2rem; border-top: 0;">
+  <div class="inner">
+    <table class="facts">
+      <tbody>
+        <tr><th scope="row">Year</th><td>2026</td></tr>
+        <tr><th scope="row">Team</th><td>Soram &amp; Yitong</td></tr>
+        <tr><th scope="row">Course</th><td>Pratt Institute, MFA Communications Design, Tech, Module 3</td></tr>
+        <tr><th scope="row">Delivery</th><td>Handheld device · projection installation · printed archive</td></tr>
+        <tr class="group"><th colspan="2" scope="colgroup">Materials</th></tr>
+        <tr><th scope="row">Board</th><td>Waveshare ESP32-S3-Touch-LCD-2 (2-inch touch display)</td></tr>
+        <tr><th scope="row">Camera</th><td>OV5640</td></tr>
+        <tr><th scope="row">Light</th><td>WS2812B 8-LED stick</td></tr>
+        <tr><th scope="row">Shutter</th><td>Tactile push button</td></tr>
+        <tr><th scope="row">Power</th><td>3.7V LiPo battery</td></tr>
+        <tr><th scope="row">Enclosure</th><td>3D-printed case, regular-grade filament, 59.85 g, 1 build plate, material to confirm — likely PLA</td></tr>
+        <tr><th scope="row">Fasteners</th><td>3&times;1mm round neodymium magnets, MEALOS, 300 pcs</td></tr>
+        <tr><th scope="row">Wiring</th><td>Hand-soldered wires</td></tr>
+        <tr class="group"><th colspan="2" scope="colgroup">Software</th></tr>
+        <tr><th scope="row">Software</th><td>Arduino (C++) · LVGL · Netlify Functions · HTML/CSS/JS</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 01 PROJECT — kept fully open -->
+<section class="section" id="project" aria-labelledby="project-h">
+  <div class="inner narrow">
+    <p class="kicker">01 — Overview</p>
+    <h2 id="project-h">Overview</h2>
+    <p>The project does not propose a new way to classify color. It excavates the names designers rarely use today — Werner&rsquo;s nomenclature, traditional Korean and Chinese color names — and puts them back into circulation through a shared, everyday object. HEX, RGB and Pantone are useful standards, but when they become a designer&rsquo;s front door to color, attention narrows to numbers and swatches, and away from materials, contexts and the subtle differences of the physical world. Color Translator is a different door: not a replacement for standard values, but a different way of meeting color.</p>
+    <p>Every capture joins a collective record. Over the course of the installation, the colors a community has translated accumulate on a projected screen — a living portrait of what color meant, and could mean, to the people who passed through.</p>
+  </div>
+  <blockquote class="pull">&ldquo;Color is not a value to be picked from a palette. It is something to be discovered, observed, experienced — and connected back to the world.&rdquo;<span>Project working definition of color</span></blockquote>
+  <div class="inner narrow">
+    <p class="quiet"><a href="origin.html">Where this began — the origin story &rarr;</a></p>
+  </div>
+</section>
+
+<!-- 02 SYSTEM -->
+<section class="section" id="system" aria-labelledby="system-h">
+  <div class="inner split">
+    <div class="split-text">
+      <p class="kicker">02 — How it works</p>
+      <h2 id="system-h">How it works</h2>
+      <p class="lead">What happens from the moment of capture to the projection.</p>
+      <div class="btn-row" role="group" aria-label="System steps">
+        <button class="icon-btn is-active" data-panel="sys-capture" aria-expanded="true" aria-controls="sys-capture"><span class="dot">01</span><span class="lbl">Capture</span></button>
+        <button class="icon-btn" data-panel="sys-translate" aria-expanded="false" aria-controls="sys-translate"><span class="dot">02</span><span class="lbl">Translate</span></button>
+        <button class="icon-btn" data-panel="sys-transmit" aria-expanded="false" aria-controls="sys-transmit"><span class="dot">03</span><span class="lbl">Transmit</span></button>
+        <button class="icon-btn" data-panel="sys-project" aria-expanded="false" aria-controls="sys-project"><span class="dot">04</span><span class="lbl">Project</span></button>
+        <button class="icon-btn" data-panel="sys-accumulate" aria-expanded="false" aria-controls="sys-accumulate"><span class="dot">05</span><span class="lbl">Accumulate</span></button>
+      </div>
+      <div class="panels">
+        <div class="panel is-open" id="sys-capture" role="region" aria-label="Capture"><div class="panel-in"><p><strong>Capture.</strong> Anyone can point the device at an object and take its picture. The camera reads the color on the spot.</p></div></div>
+        <div class="panel" id="sys-translate" role="region" aria-label="Translate"><div class="panel-in"><p><strong>Translate.</strong> The captured color is matched against multiple registers at once: its name in Werner&rsquo;s animal-and-plant nomenclature, its traditional Chinese and Korean names, and its hex value.</p></div></div>
+        <div class="panel" id="sys-transmit" role="region" aria-label="Transmit"><div class="panel-in"><p><strong>Transmit.</strong> The device saves automatically — no manual step — and uploads each capture directly over its own Wi-Fi connection to the project&rsquo;s Netlify site. No relay computer: no laptop or phone sits in the middle. The upload carries the device id, capture id, hex value, names, and a small 32&times;32 crop of the frame. Uploads are idempotent: a retry after a drop never double-counts a color.</p></div></div>
+        <div class="panel" id="sys-project" role="region" aria-label="Project"><div class="panel-in"><p><strong>Project.</strong> The Netlify site is the installation. Projected in the room, it renders every capture in three views — Mapping, HEX Translation, and Animal &amp; Plant Translation — or all three at once.</p></div></div>
+        <div class="panel" id="sys-accumulate" role="region" aria-label="Accumulate"><div class="panel-in"><p><strong>Accumulate.</strong> The site polls for new captures every few seconds, so the projected field grows live as people use the device. A stale refresh starts clean and shows only new captures.</p></div></div>
+      </div>
+      <figure class="demo-video">
+        <video src="video/color-translator-video-web.mp4" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="Demo video of the Color Translator in use"></video>
+        <figcaption class="shot-cap">DEMO, 48 SEC</figcaption>
+      </figure>
+    </div>
+    <figure class="side">
+      <img src="interface/live-mapping-chromium.jpg" alt="Screenshot of the live installation — the accumulating mapping view">
+      <figcaption class="cap"><span>The live installation</span><span>mapping view</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 03 DEVICE -->
+<section class="section" id="device" aria-labelledby="device-h">
+  <div class="inner">
+    <p class="kicker">03 — Device</p>
+    <h2 id="device-h">Device: the Color Translator</h2>
+    <p class="lead">A handheld, camera-equipped device built around a Waveshare ESP32-S3-Touch-LCD-2: a 240&times;320 portrait LCD with a capacitive touch panel (CST816D), an OV5640 camera, and an 8-LED array. The UI runs on LVGL.</p>
+
+    <div class="device-duo">
+      <figure>
+        <img src="device/device-front.jpg" alt="The Color Translator device, front view, screen on">
+        <figcaption class="shot-cap">Device — front</figcaption>
+      </figure>
+      <figure>
+        <img src="device/device-side.jpg" alt="The Color Translator device, side and back detail">
+        <figcaption class="shot-cap">Device — side</figcaption>
+      </figure>
+    </div>
+
+    <figure class="inside">
+      <div class="inside-wrap">
+        <img src="device/inside-function.jpg" alt="Inside the device: camera, touch screen, LED stick, shutter button and battery">
+        <button class="marker" style="--x:33%; --y:28%" aria-label="Camera — OV5640"><span class="tag">Camera — OV5640</span>1</button>
+        <button class="marker" style="--x:43%; --y:37%" aria-label="Touch screen — 240 by 320 LCD, CST816D touch"><span class="tag">Touch screen — CST816D</span>2</button>
+        <button class="marker" style="--x:49%; --y:46%" aria-label="LED stick — WS2812B, 8 LEDs"><span class="tag">LED stick — WS2812B &times;8</span>3</button>
+        <button class="marker" style="--x:28%; --y:53%" aria-label="Shutter — tactile push button"><span class="tag">Shutter — tactile button</span>4</button>
+        <button class="marker" style="--x:37%; --y:61%" aria-label="Battery — 3.7 volt LiPo"><span class="tag">Battery — 3.7V LiPo</span>5</button>
+      </div>
+      <figcaption>Inside — the five working parts. Hover or tap a numbered dot.</figcaption>
+    </figure>
+
+    <div class="tables-2col">
+      <div>
+        <h3>Materials</h3>
+        <table class="facts">
+          <tbody>
+            <tr><th scope="row">Board</th><td>Waveshare ESP32-S3-Touch-LCD-2 (2-inch touch display)</td></tr>
+            <tr><th scope="row">Camera</th><td>OV5640</td></tr>
+            <tr><th scope="row">Light</th><td>WS2812B 8-LED stick</td></tr>
+            <tr><th scope="row">Shutter</th><td>Tactile push button</td></tr>
+            <tr><th scope="row">Power</th><td>3.7V LiPo battery</td></tr>
+            <tr><th scope="row">Enclosure</th><td>3D-printed case, regular-grade filament, 59.85 g, 1 build plate, material to confirm — likely PLA</td></tr>
+            <tr><th scope="row">Fasteners</th><td>3&times;1mm round neodymium magnets, MEALOS, 300 pcs</td></tr>
+            <tr><th scope="row">Wiring</th><td>Hand-soldered wires</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Programs</h3>
+        <table class="facts">
+          <tbody>
+            <tr><th scope="row">Firmware</th><td>Arduino (C++) on ESP32-S3</td></tr>
+            <tr><th scope="row">UI</th><td>LVGL</td></tr>
+            <tr><th scope="row">Cloud</th><td>Netlify Functions</td></tr>
+            <tr><th scope="row">Site</th><td>HTML / CSS / JS</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <ul class="plain">
+      <li><strong>Sees</strong> — the OV5640 camera frames whatever the holder points it at and reads the color present.</li>
+      <li><strong>Names</strong> — the captured color is matched against Werner&rsquo;s nomenclature and Chinese and Korean color names, and paired with its hex value.</li>
+      <li><strong>Glows</strong> — the on-board LEDs show the captured color on the device itself, so the translation is visible in the hand, not only on screen.</li>
+      <li><strong>Talks</strong> — it saves automatically and posts the capture straight to the project&rsquo;s Netlify site over Wi-Fi, with no relay computer in between. The connection retries on failure, and each capture carries a stable id so the server never double-counts.</li>
+    </ul>
+    <p class="note">Enclosure, finish and power details are still being settled with the build.</p>
+  </div>
+</section>
+
+<!-- 04 PROCESS -->
+<section class="section flush" id="process" aria-labelledby="process-h">
+  <div class="inner">
+    <p class="kicker">04 — Process</p>
+    <h2 id="process-h">Process</h2>
+    <p class="lead">The plan at the time, and photographs from the build.</p>
+    <h3>Plan at the time</h3>
+    <ul class="plain">
+      <li>A portable Color Translator built on an ESP32 with a camera, to be carried like an accessory. (Early sketches imagined Wi-Fi or Bluetooth to a separate display; the build settled on one board that talks to the web directly — see 03 Device.)</li>
+      <li>A pipeline that sends every captured color to a large shared display.</li>
+      <li>A log of each translation, so the installation can be traced after the fact.</li>
+      <li>An archive book — a dictionary of the community&rsquo;s translated colors — to be made after the installation closes, once the full record exists.</li>
+    </ul>
+  </div>
+  <div class="mosaic" id="mosaic" data-target="300" aria-label="Process photographs, oldest first">
+    <button class="m-item" data-ar="0.7492" data-caption="Early touch UI, 2026"><img src="interface/touch-ui-preview-chromium.jpg" alt="Early touch UI preview for the device screen"></button>
+    <button class="m-item" data-ar="0.75" data-caption="IMG_9217 &middot; 2026-11-03 &middot; [to check]"><img src="process/IMG_9217.jpg" alt="Process photograph IMG_9217, 2026-11-03"></button>
+    <button class="m-item" data-ar="1.3333" data-caption="IMG_9219 &middot; 2026-11-03 &middot; [to check]"><img src="process/IMG_9219.jpg" alt="Process photograph IMG_9219, 2026-11-03"></button>
+    <button class="m-item" data-ar="1.3333" data-caption="IMG_9220 &middot; 2026-11-03 &middot; [to check]"><img src="process/IMG_9220.jpg" alt="Process photograph IMG_9220, 2026-11-03"></button>
+    <button class="m-item" data-ar="0.75" data-caption="IMG_9983 &middot; 2026-11-27 &middot; [to check]"><img src="process/IMG_9983.jpg" alt="Process photograph IMG_9983, 2026-11-27"></button>
+    <button class="m-item" data-ar="0.75" data-caption="IMG_0333 &middot; 2026-12-01 &middot; [to check]"><img src="process/IMG_0333.jpg" alt="Process photograph IMG_0333, 2026-12-01"></button>
+    <button class="m-item" data-ar="0.75" data-caption="IMG_0334 &middot; 2026-12-01 &middot; [to check]"><img src="process/IMG_0334.jpg" alt="Process photograph IMG_0334, 2026-12-01"></button>
+    <button class="m-item" data-ar="1.3333" data-caption="IMG_0491 &middot; 2026-12-06 &middot; [to check]"><img src="process/IMG_0491.jpg" alt="Process photograph IMG_0491, 2026-12-06"></button>
+    <button class="m-item" data-ar="0.75" data-caption="IMG_0592 &middot; 2026-12-08 &middot; [to check]"><img src="process/IMG_0592.jpg" alt="Process photograph IMG_0592, 2026-12-08"></button>
+    <button class="m-item" data-ar="1.887" data-caption="IMG_0626 &middot; 2026-12-09 &middot; [to check]"><img src="process/IMG_0626.jpg" alt="Process photograph IMG_0626, 2026-12-09"></button>
+    <button class="m-item" data-ar="1.961" data-caption="IMG_0627 &middot; 2026-12-09 &middot; [to check]"><img src="process/IMG_0627.jpg" alt="Process photograph IMG_0627, 2026-12-09"></button>
+    <button class="m-item" data-ar="0.75" data-caption="camera-batch-…D168 &middot; 2026-12-09 &middot; [to check]"><img src="process/camera-batch-84100E60-4CF1-4906-9676-D31A5938D168.jpg" alt="Process photograph, camera batch export, 2026-12-09"></button>
+  </div>
+</section>
+
+<!-- 05 INTERFACE -->
+<section class="section" id="interface" aria-labelledby="interface-h">
+  <div class="inner">
+    <p class="kicker">05 — Interface</p>
+    <h2 id="interface-h">Interface</h2>
+    <p class="lead">Two displays: the screen on the device, and the site projected in the room.</p>
+    <div class="shot-grid">
+      <figure><img src="interface/live-mapping-chromium.jpg" alt="The live mapping view, capturing the accumulating field"><figcaption>Mapping view, 2026</figcaption></figure>
+      <figure><img src="interface/names-chromium.jpg" alt="The colour names view with hex and Chinese and Korean names"><figcaption>Names view, 2026</figcaption></figure>
+      <figure><img src="interface/hex-translation.jpg" alt="The HEX Translation tab — grid of captured hex values"><figcaption>HEX Translation, 2026</figcaption></figure>
+      <figure><img src="interface/animal-plant-translation.jpg" alt="The Animal and Plant Translation tab — 3D animal and plant models per capture"><figcaption>Animal &amp; Plant Translation, 2026</figcaption></figure>
+      <figure><img src="interface/all-three.jpg" alt="The All Three view — Mapping, HEX Translation and Animal and Plant Translation side by side"><figcaption>All Three, 2026</figcaption></figure>
+      <figure><img src="interface/wash-all.jpg" alt="The mapping view with all washes"><figcaption>All washes, 2026</figcaption></figure>
+    </div>
+
+    <div class="embed">
+      <iframe src="https://magical-capybara-0e06a2.netlify.app/mapping-preview.html" title="Live view of the Color Translator installation site" loading="lazy"></iframe>
+    </div>
+    <p class="cap-note">Live — the projected installation, as it runs now. Captures appear without a refresh.</p>
+
+    <h3>On the device</h3>
+    <p>A compact touch UI answers one question at a time: <em>what is this color, called?</em> Viewfinder, capture review and save, plus a Wi-Fi setup flow (scan, pick, connect) so the device can be commissioned anywhere. The goal is a short loop — point, capture, read, move on.</p>
+    <h3>In the room — the projected site</h3>
+    <p>The installation is the project&rsquo;s Netlify site, shown full-screen and projected. It opens on a <em>Mapping</em> view — drifting fields of colour and pencil-like lines — and offers three tabs:</p>
+    <ul class="plain">
+      <li><strong>Mapping</strong> — an accumulating field of captured colours, drawn as soft washes and strokes.</li>
+      <li><strong>HEX Translation</strong> — a grid of every hex value captured this session, with a running history of recent saves.</li>
+      <li><strong>Animal &amp; Plant Translation</strong> — each capture rendered as 3D models keyed to its Werner animal and plant references, labeled with its Chinese and Korean names.</li>
+    </ul>
+    <p>An &ldquo;All Three&rdquo; view shows the three panels side by side. New captures appear live — the page polls the capture feed every few seconds, so the projection changes while people are still in the room.</p>
+    <p class="note">The device sends only the single capture on save; everything on screen is rendered in the browser from that feed.</p>
+  </div>
+</section>
+
+<!-- 06 REFLECTION -->
+<section class="section" id="reflection" aria-labelledby="reflection-h">
+  <div class="inner narrow">
+    <p class="kicker">06 — Reflection</p>
+    <h2 id="reflection-h">Reflection</h2>
+    <h3 class="sub-h">Open questions</h3>
+    <p class="ask-lg"><span class="n">Question I</span>What should a person <em>feel</em> when they use the translator — and what should they walk away with?</p>
+    <p class="ask-lg"><span class="n">Question II</span>How can the act of translating a color become an act of taking color back?</p>
+    <p class="ask-lg"><span class="n">Question III</span>Werner&rsquo;s names and traditional East Asian names both reach toward nature — but printing names on a device doesn&rsquo;t convey that bond on its own; handled carelessly, it distracts.</p>
+    <p>Color Translator is not a new taxonomy of color, and it is not trying to out-classify the standards it borrows from. It is an act of excavation: forgotten names dug back out and put back into use, and a bridge built between systems that normally sit in separate worlds — a hex code, a Werner plant, a Korean word, a Chinese one.</p>
+    <p>It is also a statement about ownership. When one subscription can govern access to a color library, color stops being common ground. This project treats color as shared territory — something a community can point at, name, argue about and keep.</p>
+    <p>No single value gets the final word on what a color is. That refusal is the point.</p>
+    <h3>Next steps</h3>
+    <p>After the installation closes, the recorded captures — in the order they happened — become the material for a printed dictionary of the community&rsquo;s colors. The accumulated field that grew on the projected site over the run will become its cover. What began as a device ends as a book: a shared, physical record of how a group of people saw color together.</p>
+  </div>
+</section>
+
+<!-- 07 REFERENCES -->
+<section class="section" id="references" aria-labelledby="references-h">
+  <div class="inner narrow">
+    <p class="kicker">07 — References</p>
+    <h2 id="references-h">References</h2>
+    <ol class="refs">
+      <li>Abraham Gottlob Werner, <em>Werner&rsquo;s Nomenclature of Colours</em> — first published 1814 by Patrick Syme; second edition 1821.</li>
+      <li>Nicholas Rougeux, <em>Werner&rsquo;s Nomenclature of Colours</em> — digital edition attaching a hex value to each of the 110 swatches. <a href="https://www.c82.net/werner/">https://www.c82.net/werner/</a></li>
+    </ol>
+    <p class="note">Color names in Chinese and Korean follow traditional nomenclatures; specific sources for those terms are documented in the project&rsquo;s working files.</p>
+  </div>
+</section>
+
+<footer class="site-footer">Photography by — pending · Color Translator, 2026</footer>
+
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lb-btn lb-close" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" aria-label="Previous photo">&larr;</button>
+  <figure><img alt=""><figcaption class="lb-cap"></figcaption></figure>
+  <button class="lb-btn lb-next" aria-label="Next photo">&rarr;</button>
+</div>
+
+<script>
+window.CT_SECTIONS = [
+  { id: 'project',    num: '01', name: 'Overview',   ar: 1.33 },
+  { id: 'system',     num: '02', name: 'How it works', ar: 1.5 },
+  { id: 'device',     num: '03', name: 'Device',     ar: 0.75 },
+  { id: 'process',    num: '04', name: 'Process',    ar: 1.0  },
+  { id: 'interface',  num: '05', name: 'Interface',  ar: 1.6  },
+  { id: 'reflection', num: '06', name: 'Reflection', ar: 1.2  },
+  { id: 'references', num: '07', name: 'References', ar: 1.1  }
+];
+</script>
+<script src="script.js" defer></script>
+</body>
+</html>

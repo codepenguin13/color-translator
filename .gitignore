@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+.env
+.env.*
+node_modules/
+.netlify/
+.venv/
+__pycache__/
+*.pyc
+secrets.h

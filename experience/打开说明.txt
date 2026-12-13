@@ -1,0 +1,5 @@
+For a Lifetime of Lives
+
+1. 先完整解压 ZIP。请保留 index.html 旁边的三个资源文件夹。
+2. 用 Chrome 或 Edge 打开 index.html。点击「自动演示」，可切换 Mapping、HEX 转译、动植物转译和三面同屏。
+3. 如需摄像头功能，可在 VS Code 中打开整个解压文件夹，用 Live Server 打开 index.html，然后按浏览器提示授权摄像头。自动演示和手动取色无需摄像头。

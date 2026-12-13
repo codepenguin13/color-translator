@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>For a Lifetime of Lives</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#34332f;font:14px system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 24px;border-bottom:1px solid #dcd9d0}
+h1{margin:0;font:24px Georgia,serif}nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button,input{font:inherit}button{background:#fffdf8;color:inherit;padding:7px 11px;border:1px solid #cbc7bd;border-radius:3px;cursor:pointer}input{width:34px;height:32px;border:0;background:none}
+#stage{display:block;width:100%;height:calc(100dvh - 70px);min-height:360px;overflow:hidden;background:#fffefb}
+#camera{position:fixed;right:20px;top:80px;width:180px;border:1px solid #cbc7bd;cursor:crosshair}
+#status{position:absolute;bottom:12px;left:24px;color:#56534a;pointer-events:none}
+@font-face{font-family:Slabo;src:url("./fonts/Slabo13px.ttf")}@font-face{font-family:Zhuque;src:url("./fonts/ZhuqueFangsong-Regular.ttf")}@font-face{font-family:Maru;src:url("./fonts/MaruBuri-Regular.ttf")}
+header{gap:12px 24px}h1{font-family:Slabo,Georgia,serif}
+#tabs{display:flex;flex-wrap:wrap;gap:3px}#tabs button{border:0;border-bottom:1px solid transparent;background:transparent}#tabs [aria-selected="true"]{border-color:#393630}
+#screen{position:relative;height:calc(100dvh - 75px);min-height:360px;overflow:hidden}
+#stage,.panel{position:absolute;inset:0;width:100%;height:100%;min-height:0;background:#fffefb;overflow:hidden}
+#stage.offscreen{visibility:hidden;pointer-events:none}#camera,#status{z-index:5}#status{background:#fffefbda;padding:3px 8px}
+.panel[hidden]{display:none}
+.hex-piece{position:absolute;width:0;height:0}#hex-grid{position:absolute;inset:0;overflow:hidden}.hex-cell{position:absolute;display:grid;place-items:center;width:var(--size);height:var(--size);isolation:isolate}
+.hex-cell::before{content:"";position:absolute;z-index:-1;width:var(--halo,100%);height:var(--halo,100%);left:50%;top:50%;transform:translate(calc(-50% + var(--dx,0%)),calc(-50% + var(--dy,0%)));background:radial-gradient(circle closest-side,var(--ink) 1%,color-mix(in srgb,var(--ink) 84%,transparent) 12%,color-mix(in srgb,var(--ink) 43%,transparent) 38%,color-mix(in srgb,var(--ink) 13%,transparent) 69%,transparent 100%);pointer-events:none}
+.hex-value{color:#292525;font:clamp(8px,1vw,14px)/1 Slabo,serif;letter-spacing:.015em;text-shadow:0 0 4px #fff,0 0 7px #fff}
+
+.life-model,.life-label{position:absolute;inset:0}.life-model canvas{display:block;width:100%;height:100%}
+.life-label{pointer-events:none;display:grid;place-content:center;justify-items:start;gap:.4em;padding:0 9%;width:max-content;max-width:95%;font-size:clamp(32px,8vw,132px);line-height:1.02;letter-spacing:-.055em;color:#241f20;mix-blend-mode:multiply}
+.life-label [lang="zh-CN"]{font-family:Zhuque,serif}.life-label [lang="ko"]{font:clamp(18px,3.4vw,55px)/1 Maru,serif;letter-spacing:-.025em}
+.life-label[data-kind="plant"]{inset:0 0 0 auto;justify-items:end;text-align:right}
+.life-status{position:absolute;right:24px;bottom:14px;color:#56534a}
+#screen[data-view="all"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#screen[data-view="all"]>#stage,#screen[data-view="all"]>.panel{position:relative;border-right:1px solid #eee9df}
+#screen[data-view="all"] .life-label{font-size:clamp(18px,4vw,70px)}
+#screen[data-view="all"] .life-label [lang="ko"]{font-size:clamp(10px,1.55vw,35px)}
+#screen[data-view="all"] .hex-value{font-size:clamp(7px,.85vw,12px)}
+@media(max-width:740px){header{padding:9px 12px;gap:5px 12px}#screen{height:calc(100dvh - 120px)}#tabs button,header nav button{padding:4px 6px}#status{left:10px;bottom:6px}#camera{top:124px}}
+.parade-names{position:absolute;bottom:22px;left:24px;right:110px;color:#615a52;display:flex;gap:8px 15px;flex-wrap:wrap;font:16px Zhuque,serif;pointer-events:none}.parade-names [lang="ko"]{margin-left:6px;font:12px Maru,serif}
+</style>
+</head>
+<body>
+<header><h1>For a Lifetime of Lives</h1>
+<div id="tabs" role="tablist" aria-label="板块">
+<button role="tab" aria-selected="true" aria-controls="stage" data-view="map">Mapping</button>
+<button role="tab" aria-selected="false" aria-controls="hex-panel" data-view="hex">HEX 转译</button>
+<button role="tab" aria-selected="false" aria-controls="life-panel" data-view="life">动植物转译</button>
+<button role="tab" aria-selected="false" aria-controls="screen" data-view="all">三面同屏</button>
+</div><nav aria-label="取色">
+<label for="colour">手动取色</label><input type="color" id="colour" value="#b588b9">
+<button id="add">落色</button><button id="demo" aria-pressed="false">自动演示</button><button id="scan">开启摄像头</button><button id="clear">清空</button>
+</nav></header>
+<main id="screen" data-view="map">
+<canvas id="stage" role="img" aria-label="颜色晕染与铅笔曲线"></canvas>
+<section id="hex-panel" class="panel" hidden aria-label="HEX 转译">
+ <div id="hex-grid"></div>
+</section>
+<section id="life-panel" class="panel" hidden aria-label="动植物转译">
+ <div class="life-model"></div>
+ <div class="parade-names" aria-label="场景模型"></div>
+ <output class="life-status" role="status"></output>
+</section>
+</main>
+<video id="camera" hidden autoplay playsinline muted aria-label="点击画面取色"></video>
+<output id="status" role="status"></output>
+<script src="./mapping-models/runtime.js"></script>
+<script src="./mapping-models/catalogue.js"></script>
+<script src="./mapping-models/life.js"></script>
+<script src="./mapping-models/page.js"></script>
+</body>
+</html>

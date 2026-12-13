@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Translator — Origin</title>
+<meta name="description" content="Where Color Translator began: from the color picker to Werner's Nomenclature of Colours.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<aside class="edge" aria-label="Site edge">
+  <a class="edge-word" href="index.html">Color Translator</a>
+  <a class="edge-index" href="index.html" aria-label="Back to index">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 L5 8 L10 13"/></svg>
+    <span class="idx-label">Back</span>
+  </a>
+</aside>
+
+<main class="page">
+  <section class="section" style="border-top: 0; padding-top: clamp(4rem, 14vh, 9rem);">
+    <div class="narrow" style="margin: 0; max-width: 720px;">
+      <p class="kicker">Origin</p>
+      <h2 style="text-transform:none; letter-spacing:0; font-size: clamp(1.8rem, 4.5vw, 3rem); line-height: 1.15; text-transform: none;">From a hex code to a seagull&rsquo;s breast</h2>
+      <p>This project began with a habit every designer knows: opening a color picker. Working between RGB and CMYK, nudging channels by numbers, color slowly stops feeling like a quality of the world and starts feeling like a set of coordinates. Somewhere along the way, color becomes data — a six-digit code that stands in for the thing itself.</p>
+      <p>Two hundred years ago, color worked differently. Abraham Gottlob Werner, a German mineralogist, built a classification of color for identifying minerals by their appearance. Patrick Syme published it in 1814 as <em>Werner&rsquo;s Nomenclature of Colours</em>, with a second edition in 1821 — 110 hand-painted swatches in which each color is described not as a code but as a thing in the world. A certain white is the breast of a seagull, a snowdrop in flower, Carrara marble. Charles Darwin carried a copy on the Beagle to describe what he saw.</p>
+      <p>Centuries separate Werner&rsquo;s swatch book from the color picker — yet both are translations. A mineral&rsquo;s luster passes through Werner&rsquo;s eyes onto a painted page; a photographed leaf passes through a sensor, an algorithm and a screen. Each translation keeps some of the original and loses some, and what remains is shaped by whoever did the translating. That gap — what survives translation, and what quietly disappears — is the ground this project stands on.</p>
+      <p>The first step was practical. Color Translator began as a personal experiment with a cheap ESP32 and a camera: point it at an object, read its color, and see it returned in several registers at once — a hex code, a traditional Korean name, a Werner classification, and the same hue lit on an LED. Along the way sat a quiet irritation designers share: after Pantone moved its library behind a subscription in 2022, dependence on a single commercial color authority became hard to ignore. If a color system can be rented, whose colors are these, really?</p>
+      <p>The current project grows directly out of that device — the same instinct, opened up to other people.</p>
+      <p class="quiet"><a href="index.html#project">&larr; Back to the project</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">Photography by — pending · Color Translator, 2026</footer>
+
+</body>
+</html>
